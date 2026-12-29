@@ -26,9 +26,9 @@ const { races } = Astro.props;
           </div>
         </td>
         <td>{race.data.distance}</td>
-        <td class="ledger__num ledger__time" data-label="Time">{race.data.time ?? '—'}</td>
+        <td class="ledger__num ledger__time" data-label="Time">{race.data.time ?? (race.data.status === 'dnf' ? 'DNF' : '—')}</td>
         <td class="ledger__num" data-label="Place">
-          {place(race) ?? (race.data.selfCreated ? 'N/A' : '—')}
+          {place(race) ?? (race.data.selfCreated && race.data.status === 'finished' ? 'N/A' : '—')}
           {resultsUrl(race) && (
             <> <a href={resultsUrl(race)} class="sr">Full results for {race.data.name}</a></>
           )}

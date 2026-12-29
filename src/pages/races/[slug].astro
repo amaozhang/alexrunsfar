@@ -27,7 +27,7 @@ const facts = ([
   ['Where', placeLabel(race) || 'TBD'],
   ['Distance', d.distance],
   d.gainFt ? ['Climb', `${d.gainFt.toLocaleString()} ft`] : null,
-  d.time ? ['Time', d.time] : null,
+  d.time ? ['Time', d.time] : d.status === 'dnf' ? ['Result', 'DNF'] : null,
   place(race)
     ? ['Overall', d.finishers ? `${place(race)} of ${d.finishers}` : place(race)!]
     : null,
@@ -74,7 +74,9 @@ const facts = ([
       <p class="empty">
         {someday
           ? 'Not run yet. When it happens, the report goes in the body of this file.'
-          : `No race report for this one yet — write it in the body of src/content/races/${race.id}.md.`}
+          : d.status === 'upcoming'
+          ? 'Not run yet.'
+          : 'No race report yet.'}
       </p>
     )}
   </div>
